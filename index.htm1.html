@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificate Verification | Saeme Anvari Beauty Academy</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f5f2ee;color:#292522;margin:0;padding:32px}
+main{max-width:680px;margin:6vh auto;background:#fff;padding:36px;border:1px solid #e6ded5}
+h1{font-size:25px;letter-spacing:1px;margin-bottom:6px}
+.sub{color:#8b7767;letter-spacing:2px;font-size:12px}
+label,input,button{display:block;width:100%;box-sizing:border-box}
+label{margin-top:28px;margin-bottom:8px;font-size:14px}
+input{padding:13px;border:1px solid #cfc5bb;font-size:16px}
+button{margin-top:12px;padding:13px;background:#302a27;color:#fff;border:0;font-size:15px;cursor:pointer}
+#result{margin-top:24px;padding:18px;background:#f7f5f2;display:none;line-height:1.7}
+.note{font-size:12px;color:#786f68;margin-top:28px}
+</style>
+</head>
+<body>
+<main>
+  <div class="sub">SAEME ANVARI</div>
+  <h1>BEAUTY ACADEMY</h1>
+  <p>Certificate Verification</p>
+  <label for="cert">Enter Certificate ID</label>
+  <input id="cert" placeholder="e.g. SA-LE-2026-001">
+  <button onclick="verify()">VERIFY CERTIFICATE</button>
+  <div id="result"></div>
+  <p class="note">This page verifies certificates issued by Saeme Anvari Beauty Academy. Verification confirms the academy's own training record only and does not represent external accreditation.</p>
+</main>
+<script>
+// Add issued certificates here. Keep IDs unique.
+// Example record below is a placeholder and is NOT an issued certificate.
+const certificates = {
+  // "SA-LE-2026-001": {
+  //   student: "Student Full Name",
+  //   course: "Professional Eyelash Extension Training",
+  //   issueDate: "July 2026",
+  //   trainer: "Saeme Anvari",
+  //   status: "Valid"
+  // }
+};
+function verify(){
+  const id=document.getElementById('cert').value.trim().toUpperCase();
+  const box=document.getElementById('result');
+  const item=certificates[id];
+  box.style.display='block';
+  if(!id){box.textContent='Please enter a Certificate ID.';return;}
+  if(!item){box.textContent='No matching certificate record was found. Please check the Certificate ID.';return;}
+  box.innerHTML='';
+  const title=document.createElement('strong');
+  title.textContent=item.status==='Valid'?'CERTIFICATE VERIFIED':'CERTIFICATE STATUS';
+  box.appendChild(title);
+  for(const [label,value] of [['Certificate ID',id],['Student',item.student],['Course',item.course],['Issue Date',item.issueDate],['Trainer',item.trainer],['Status',item.status]]){
+    const p=document.createElement('p'); p.textContent=label+': '+value; box.appendChild(p);
+  }
+}
+</script>
+</body>
+</html>
